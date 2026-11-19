@@ -1,10 +1,19 @@
 import { useState } from 'react';
 
+const default_color = '#3b8ff6';
+const deck_colors = [
+  {name: "Red", value: '#f63b3b'},
+  {name: "Blue", value: '#3b8ff6'},
+  {name: "Green", value: '#60f63b'},
+  {name: "Yellow", value: '#f6d13b'}  
+];
+
 const emptyCard = () => ({ term: '', definition: '' });
 
 function DeckForm({ initialDeck, submitLabel, onSubmit, saving }) {
   const [title, setTitle] = useState(initialDeck?.title || '');
   const [description, setDescription] = useState(initialDeck?.description || '');
+  const [color, setColor] = useState(initialDeck?.color || default_color);
   const [cards, setCards] = useState(
     initialDeck?.cards?.length ? initialDeck.cards : [emptyCard()],
   );
@@ -22,11 +31,13 @@ function DeckForm({ initialDeck, submitLabel, onSubmit, saving }) {
     const saved = await onSubmit({
       title,
       description,
+      color,
       cards: cards.map(({ term, definition }) => ({ term, definition })),
     });
     if (saved) {
       setTitle('');
       setDescription('');
+      setColor(default_color);
       setCards([emptyCard()]);
     }
   }
@@ -42,6 +53,7 @@ function DeckForm({ initialDeck, submitLabel, onSubmit, saving }) {
           onChange={(event) => setTitle(event.target.value)}
         />
       </label>
+
       <label>
         Description
         <textarea
@@ -51,6 +63,11 @@ function DeckForm({ initialDeck, submitLabel, onSubmit, saving }) {
           onChange={(event) => setDescription(event.target.value)}
         />
       </label>
+
+      <label>
+        Color
+      </label>
+
       <h3>Flashcards</h3>
       {cards.map((card, index) => (
         <fieldset className="card-fields" key={card.id || index}>
