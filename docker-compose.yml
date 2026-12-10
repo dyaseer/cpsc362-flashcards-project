@@ -1,0 +1,11 @@
+services:
+  flashcards:
+    build: .
+    ports:
+      - "5173:5173"   # Adjust if your React app uses a different port
+      - "3001:3001"   # Adjust if your API uses a different port
+    volumes:
+      - ./data:/app/data
+    environment:
+      - HOST=0.0.0.0
+    restart: unless-stopped
