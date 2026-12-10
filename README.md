@@ -84,3 +84,19 @@ Run code quality checks and production builds using:
 npm run lint
 npm run build
 ```
+
+---
+
+## Running with Docker
+
+You can run both the React frontend and the JSON database server in a single container using Docker Compose.
+
+### Prerequisites
+* [Docker](https://docs.docker.com/get-docker/) and Docker Compose installed on your machine.
+
+### Quick Start
+
+1. **Clone the repository**:
+   ```bash
+   git clone -b feature/docker [https://github.com/dyaseer/cpsc362-flashcards-project.git](https://github.com/dyaseer/cpsc362-flashcards-project.git)
+   cd cpsc362-flashcards-project
